@@ -1,0 +1,409 @@
+-- snw spamd u! | Baby Light Blue Hub ❄✨
+-- Forced Fullscreen Video + Full Spam Hub
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local StarterGui = game:GetService("StarterGui")
+local TweenService = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+
+repeat task.wait() until LocalPlayer and LocalPlayer:FindFirstChild("PlayerGui")
+
+----------------------------------------------------------------
+-- FORCED FULLSCREEN VIDEO (FADE IN + FADE OUT, SOUND ON)
+----------------------------------------------------------------
+do
+    local videoGui = Instance.new("ScreenGui")
+    videoGui.Name = "snw_forced_video"
+    videoGui.IgnoreGuiInset = true
+    videoGui.ResetOnSpawn = false
+    videoGui.DisplayOrder = 999999
+    videoGui.Parent = LocalPlayer.PlayerGui
+
+    local bg = Instance.new("Frame", videoGui)
+    bg.Size = UDim2.fromScale(1,1)
+    bg.BackgroundColor3 = Color3.new(0,0,0)
+    bg.BackgroundTransparency = 1
+
+    local video = Instance.new("VideoFrame", bg)
+    video.Size = UDim2.fromScale(1,1)
+    video.Position = UDim2.fromScale(0.5,0.5)
+    video.AnchorPoint = Vector2.new(0.5,0.5)
+    video.BackgroundTransparency = 1
+    video.VideoTransparency = 1
+    video.Video = "rbxassetid://VIDEO_ASSET_ID_HERE" -- 🔁 REPLACE
+    video.Volume = 1
+    video.Looped = false
+
+    local oldModal = UIS.ModalEnabled
+    UIS.ModalEnabled = true
+
+    TweenService:Create(bg, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundTransparency = 0}):Play()
+    TweenService:Create(video, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {VideoTransparency = 0}):Play()
+
+    video:Play()
+    video.Ended:Wait()
+
+    TweenService:Create(video, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {VideoTransparency = 1}):Play()
+    TweenService:Create(bg, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {BackgroundTransparency = 1}):Play()
+
+    task.wait(0.65)
+    UIS.ModalEnabled = oldModal
+    videoGui:Destroy()
+end
+
+----------------------------------------------------------------
+-- HUB STARTS AFTER VIDEO
+----------------------------------------------------------------
+task.spawn(function()
+
+    ----------------------------------------------------------------
+    -- CONFIG
+    ----------------------------------------------------------------
+    local TITLE_TEXT = "snw spamd u!"
+    local COMMANDS = {"tiny","morph","balloon","rocket","inverse","jumpscare"}
+
+    local BABY_BLUE = Color3.fromRGB(200,225,255)
+    local BABY_BLUE_DARK = Color3.fromRGB(170,205,245)
+    local BG = Color3.fromRGB(255,255,255)
+    local BTN = Color3.fromRGB(200,225,255)
+    local BTN_HOVER = Color3.fromRGB(170,205,245)
+
+    ----------------------------------------------------------------
+    -- NOTIFY
+    ----------------------------------------------------------------
+    local function notify(t,d)
+        pcall(function()
+            StarterGui:SetCore("SendNotification",{Title=t,Text=d,Duration=3})
+        end)
+    end
+
+    ----------------------------------------------------------------
+    -- FIND REMOTE
+    ----------------------------------------------------------------
+    local Remote
+    task.spawn(function()
+        local start = os.clock()
+        repeat
+            local pkg = ReplicatedStorage:FindFirstChild("Packages")
+            if pkg and pkg:FindFirstChild("Net") then
+                Remote = pkg.Net:FindFirstChild("RE/AdminPanelService/ExecuteCommand")
+            end
+            task.wait(0.2)
+        until Remote or os.clock()-start > 8
+    end)
+
+    ----------------------------------------------------------------
+    -- CLEAN OLD GUI
+    ----------------------------------------------------------------
+    pcall(function()
+        local old = LocalPlayer.PlayerGui:FindFirstChild("4strxl_spamz_gui")
+        if old then old:Destroy() end
+    end)
+
+    ----------------------------------------------------------------
+    -- GUI ROOT
+    ----------------------------------------------------------------
+    local gui = Instance.new("ScreenGui", LocalPlayer.PlayerGui)
+    gui.Name = "4strxl_spamz_gui"
+    gui.ResetOnSpawn = false
+    gui.IgnoreGuiInset = true
+
+    local main = Instance.new("Frame", gui)
+    main.Size = UDim2.fromOffset(300,380)
+    main.Position = UDim2.new(1,-310,0.5,-190)
+    main.BackgroundColor3 = BG
+    main.BorderSizePixel = 0
+    Instance.new("UICorner", main).CornerRadius = UDim.new(0,14)
+
+    local stroke = Instance.new("UIStroke", main)
+    stroke.Color = BABY_BLUE
+    stroke.Transparency = 0.25
+
+    ----------------------------------------------------------------
+    -- TOP BAR
+    ----------------------------------------------------------------
+    local top = Instance.new("Frame", main)
+    top.Size = UDim2.new(1,0,0,38)
+    top.BackgroundColor3 = BABY_BLUE
+    top.BorderSizePixel = 0
+    Instance.new("UICorner", top).CornerRadius = UDim.new(0,14)
+
+    ----------------------------------------------------------------
+    -- CHRISTMAS TREE 🎄
+    ----------------------------------------------------------------
+    local tree = Instance.new("ImageLabel", top)
+    tree.Size = UDim2.fromOffset(24,24)
+    tree.Position = UDim2.fromOffset(12,7)
+    tree.BackgroundTransparency = 1
+    tree.Image = "rbxassetid://YOUR_CHRISTMAS_TREE_IMAGE_ID"
+    tree.ScaleType = Enum.ScaleType.Fit
+
+    ----------------------------------------------------------------
+    -- TITLE
+    ----------------------------------------------------------------
+    local title = Instance.new("TextLabel", top)
+    title.Size = UDim2.new(1,-130,1,0)
+    title.Position = UDim2.fromOffset(42,0)
+    title.BackgroundTransparency = 1
+    title.Text = TITLE_TEXT
+    title.Font = Enum.Font.GothamBold
+    title.TextSize = 16
+    title.TextXAlignment = Enum.TextXAlignment.Left
+    title.TextColor3 = Color3.fromRGB(255,255,255)
+
+    ----------------------------------------------------------------
+    -- SNOWFLAKE ❄ (SPIN)
+    ----------------------------------------------------------------
+    local snowflake = Instance.new("TextLabel", top)
+    snowflake.Size = UDim2.fromOffset(20,20)
+    snowflake.Position = UDim2.fromOffset(120,19)
+    snowflake.BackgroundTransparency = 1
+    snowflake.Text = "❄"
+    snowflake.Font = Enum.Font.GothamBold
+    snowflake.TextSize = 18
+    snowflake.TextColor3 = Color3.fromRGB(240,250,255)
+    snowflake.AnchorPoint = Vector2.new(0.5,0.5)
+
+    TweenService:Create(
+        snowflake,
+        TweenInfo.new(3,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,-1),
+        {Rotation = 360}
+    ):Play()
+
+    ----------------------------------------------------------------
+    -- ICE SPARKLES, TREE SNOW, TOP BAR SNOW
+    ----------------------------------------------------------------
+    local function createSparkle()
+        local sparkle = Instance.new("TextLabel")
+        sparkle.Size = UDim2.fromOffset(6,6)
+        sparkle.BackgroundTransparency = 1
+        sparkle.Text = "✦"
+        sparkle.Font = Enum.Font.GothamBold
+        sparkle.TextSize = 14
+        sparkle.TextColor3 = Color3.fromRGB(230,245,255)
+        sparkle.AnchorPoint = Vector2.new(0.5,0.5)
+        sparkle.Position = UDim2.fromOffset(snowflake.Position.X.Offset + math.random(-8,8), snowflake.Position.Y.Offset + math.random(-8,8))
+        sparkle.Rotation = math.random(0,360)
+        sparkle.Parent = top
+
+        local tween = TweenService:Create(sparkle, TweenInfo.new(math.random(12,18)/10,Enum.EasingStyle.Sine,Enum.EasingDirection.Out),{
+            TextTransparency = 1,
+            Position = sparkle.Position + UDim2.fromOffset(math.random(-12,12), math.random(-18,-8)),
+            Rotation = sparkle.Rotation + math.random(90,180)
+        })
+        tween:Play()
+        tween.Completed:Once(function() sparkle:Destroy() end)
+    end
+    task.spawn(function() while snowflake.Parent do createSparkle() task.wait(0.15) end end)
+
+    local function createTreeSnow()
+        local s = Instance.new("TextLabel")
+        s.Size = UDim2.fromOffset(6,6)
+        s.BackgroundTransparency = 1
+        s.Text = "❄"
+        s.Font = Enum.Font.GothamBold
+        s.TextSize = 14
+        s.TextColor3 = Color3.fromRGB(240,250,255)
+        s.AnchorPoint = Vector2.new(0.5,0.5)
+        s.Position = UDim2.fromOffset(tree.Position.X.Offset + math.random(-12,12), tree.Position.Y.Offset + math.random(-12,12))
+        s.Rotation = math.random(0,360)
+        s.Parent = top
+        local tween = TweenService:Create(s,TweenInfo.new(math.random(1,2)),{TextTransparency=1,Position=s.Position+UDim2.fromOffset(math.random(-8,8),math.random(-16,-8)),Rotation=s.Rotation+math.random(90,180)})
+        tween:Play()
+        tween.Completed:Once(function() s:Destroy() end)
+    end
+    task.spawn(function() while tree.Parent do createTreeSnow() task.wait(0.1) end end)
+
+    local function createTopSnow()
+        local s = Instance.new("TextLabel")
+        s.Size = UDim2.fromOffset(6,6)
+        s.BackgroundTransparency = 1
+        s.Text = "❄"
+        s.Font = Enum.Font.GothamBold
+        s.TextSize = 14
+        s.TextColor3 = Color3.fromRGB(240,250,255)
+        s.AnchorPoint = Vector2.new(0.5,0.5)
+        s.Position = UDim2.fromOffset(math.random(0,300), math.random(0,38))
+        s.Rotation = math.random(0,360)
+        s.Parent = top
+        local tween = TweenService:Create(s,TweenInfo.new(math.random(2,4)),{TextTransparency=1,Position=UDim2.fromOffset(s.Position.X.Offset+math.random(-8,8),38+6),Rotation=s.Rotation+math.random(90,180)})
+        tween:Play()
+        tween.Completed:Once(function() s:Destroy() end)
+    end
+    task.spawn(function() while top.Parent do createTopSnow() task.wait(0.15) end end)
+
+    ----------------------------------------------------------------
+    -- REFRESH + MINIMIZE
+    ----------------------------------------------------------------
+    local refresh = Instance.new("TextButton", top)
+    refresh.Size = UDim2.fromOffset(78,26)
+    refresh.Position = UDim2.new(1,-84,0,6)
+    refresh.Text = "Refresh"
+    refresh.Font = Enum.Font.Gotham
+    refresh.TextSize = 14
+    refresh.TextColor3 = Color3.fromRGB(255,255,255)
+    refresh.BackgroundColor3 = BABY_BLUE_DARK
+    refresh.BorderSizePixel = 0
+    Instance.new("UICorner", refresh).CornerRadius = UDim.new(0,8)
+
+    local minBtn = Instance.new("TextButton", top)
+    minBtn.Size = UDim2.fromOffset(28,26)
+    minBtn.Position = UDim2.new(1,-30,0,6)
+    minBtn.Text = "_"
+    minBtn.Font = Enum.Font.Gotham
+    minBtn.TextSize = 18
+    minBtn.TextColor3 = Color3.fromRGB(255,255,255)
+    minBtn.BackgroundColor3 = BABY_BLUE_DARK
+    minBtn.BorderSizePixel = 0
+    Instance.new("UICorner", minBtn).CornerRadius = UDim.new(0,8)
+
+    local minimized = false
+    local holder = Instance.new("Frame", main)
+    holder.Position = UDim2.fromOffset(8,46)
+    holder.Size = UDim2.new(1,-16,1,-54)
+    holder.BackgroundTransparency = 1
+
+    local list = Instance.new("ScrollingFrame", holder)
+    list.Size = UDim2.fromScale(1,1)
+    list.ScrollBarThickness = 6
+    list.BackgroundTransparency = 1
+    list.BorderSizePixel = 0
+
+    local layout = Instance.new("UIListLayout", list)
+    layout.Padding = UDim.new(0,6)
+
+    minBtn.Activated:Connect(function()
+        minimized = not minimized
+        holder.Visible = not minimized
+        main.Size = minimized and UDim2.fromOffset(300,38) or UDim2.fromOffset(300,380)
+    end)
+
+    ----------------------------------------------------------------
+    -- DRAGGABLE HUB
+    ----------------------------------------------------------------
+    do
+        local dragging = false
+        local dragStartPos = Vector2.new()
+        local startPos = UDim2.new()
+
+        top.InputBegan:Connect(function(input)
+            if input.UserInputType == Enum.UserInputType.MouseButton1 then
+                dragging = true
+                dragStartPos = input.Position
+                startPos = main.Position
+
+                input.Changed:Connect(function()
+                    if input.UserInputState == Enum.UserInputState.End then
+                        dragging = false
+                    end
+                end)
+            end
+        end)
+
+        top.InputChanged:Connect(function(input)
+            if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+                local delta = input.Position - dragStartPos
+                local newX = startPos.X.Offset + delta.X
+                local newY = startPos.Y.Offset + delta.Y
+                local screenSize = workspace.CurrentCamera.ViewportSize
+                newX = math.clamp(newX, 0, screenSize.X - main.AbsoluteSize.X)
+                newY = math.clamp(newY, 0, screenSize.Y - main.AbsoluteSize.Y)
+                main.Position = UDim2.fromOffset(newX, newY)
+            end
+        end)
+    end
+
+    ----------------------------------------------------------------
+    -- SPAM + JAIL LOGIC (ALL COMMANDS IN ORDER)
+    ----------------------------------------------------------------
+    local lastTarget
+    local function spamPlayer(plr)
+        if not Remote then notify(TITLE_TEXT,"Remote not ready") return end
+        lastTarget = plr
+
+        -- Fire all commands in order
+        for _,cmd in ipairs(COMMANDS) do
+            pcall(function() Remote:FireServer(plr, cmd) end)
+        end
+        notify("Sent","Spammed @"..plr.Name.." (all commands once)")
+
+        local function trackRespawn(char)
+            local humanoid = char:WaitForChild("Humanoid",5)
+            if not humanoid then return end
+
+            humanoid.Died:Once(function()
+                plr.CharacterAdded:Wait()
+                local newChar = plr.Character
+                if newChar and plr == lastTarget and Players:FindFirstChild(plr.Name) then
+                    task.wait(0.1)
+                    if Remote then
+                        pcall(function() Remote:FireServer(plr,"jail") end)
+                        task.wait(1.2)
+                        pcall(function() Remote:FireServer(plr,"ragdoll") end)
+                        notify(TITLE_TEXT,"@"..plr.Name.." jailed & ragdolled")
+                    end
+                    lastTarget = nil
+                end
+            end)
+        end
+
+        if plr.Character then trackRespawn(plr.Character) end
+        plr.CharacterAdded:Connect(trackRespawn)
+        plr.AncestryChanged:Connect(function(_, parent) if not parent and lastTarget == plr then lastTarget = nil end end)
+    end
+
+    ----------------------------------------------------------------
+    -- UI HELPERS
+    ----------------------------------------------------------------
+    local function section(text)
+        local l = Instance.new("TextLabel")
+        l.Size = UDim2.new(1,-6,0,26)
+        l.BackgroundTransparency = 1
+        l.Text = text
+        l.Font = Enum.Font.GothamBold
+        l.TextSize = 13
+        l.TextXAlignment = Enum.TextXAlignment.Left
+        l.TextColor3 = Color3.fromRGB(120,120,120)
+        return l
+    end
+
+    local function spamButton(plr)
+        local b = Instance.new("TextButton")
+        b.Size = UDim2.new(1,-6,0,34)
+        b.Text = "  @"..plr.Name
+        b.TextXAlignment = Enum.TextXAlignment.Left
+        b.Font = Enum.Font.Gotham
+        b.TextSize = 14
+        b.TextColor3 = Color3.fromRGB(20,20,20)
+        b.BackgroundColor3 = BTN
+        b.BorderSizePixel = 0
+        Instance.new("UICorner", b).CornerRadius = UDim.new(0,8)
+        b.MouseEnter:Connect(function() b.BackgroundColor3 = BTN_HOVER end)
+        b.MouseLeave:Connect(function() b.BackgroundColor3 = BTN end)
+        b.Activated:Connect(function() spamPlayer(plr) end)
+        return b
+    end
+
+    local function refreshList()
+        for _,v in ipairs(list:GetChildren()) do
+            if v:IsA("TextButton") or v:IsA("TextLabel") then v:Destroy() end
+        end
+        section("spam commands").Parent = list
+        for _,p in ipairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer then
+                spamButton(p).Parent = list
+            end
+        end
+        task.wait()
+        list.CanvasSize = UDim2.fromOffset(0, layout.AbsoluteContentSize.Y + 10)
+    end
+
+    refresh.MouseButton1Click:Connect(refreshList)
+    Players.PlayerAdded:Connect(refreshList)
+    Players.PlayerRemoving:Connect(refreshList)
+
+    refreshList()
+    notify(TITLE_TEXT,"Hub loaded ❄✨")
+end)
